@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — My Communications Journey</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          // Custom palette derived from reference — NOT default Tailwind blue/indigo
+          band:    "#eef2f4",   // light gray-blue nav/footer band
+          band2:   "#e6ebee",   // slightly darker variant
+          ink:     "#111114",   // primary text
+          inksoft: "#3a3a40",   // secondary text
+          rule:    "#d8dde1",   // hairline divider
+          paper:   "#ffffff",
+          subblack:"#0a0a0c",   // subscription card black
+        },
+        fontFamily: {
+          serif: ['"Cardo"', 'Georgia', 'serif'],
+          sans:  ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+        },
+        boxShadow: {
+          // Layered, color-tinted, low opacity — anti-generic guardrail
+          subtle:  "0 1px 0 rgba(17,17,20,0.04), 0 6px 16px -6px rgba(17,17,20,0.08)",
+          card:    "0 2px 0 rgba(17,17,20,0.04), 0 18px 36px -18px rgba(17,17,20,0.18), 0 0 0 1px rgba(17,17,20,0.04)",
+          sunken:  "inset 0 1px 0 rgba(255,255,255,0.04), 0 8px 24px -12px rgba(0,0,0,0.6)",
+        },
+        letterSpacing: {
+          tightest: '-0.035em',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html, body { font-family: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+  body {
+    color: #111114;
+    background: #ffffff;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .font-display { font-family: "Cardo", Georgia, serif; }
+
+  /* Subtle paper texture via layered radial gradients (anti-generic) */
+  .paper-bg {
+    background-image:
+      radial-gradient(at 10% 0%,  rgba(180,200,210,0.10) 0%, transparent 45%),
+      radial-gradient(at 90% 100%, rgba(180,180,200,0.08) 0%, transparent 50%);
+  }
+
+  /* SVG noise for depth on the subscribe card */
+  .grain::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/></svg>");
+    mix-blend-mode: overlay;
+    opacity: 0.35;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  /* Interactive states — every clickable element */
+  .ix {
+    transition: color 200ms cubic-bezier(0.16,1,0.3,1),
+                background-color 200ms cubic-bezier(0.16,1,0.3,1),
+                transform 200ms cubic-bezier(0.16,1,0.3,1),
+                opacity 200ms cubic-bezier(0.16,1,0.3,1);
+  }
+  .ix:hover { opacity: 0.72; }
+  .ix:focus-visible {
+    outline: 2px solid #111114;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .ix:active { transform: translateY(1px); }
+
+  .thumb {
+    transition: transform 350ms cubic-bezier(0.16,1,0.3,1), opacity 200ms;
+    will-change: transform;
+  }
+  .thumb-wrap:hover .thumb { transform: scale(1.04); }
+
+  /* Search input ring */
+  .search:focus { outline: none; box-shadow: 0 0 0 3px rgba(17,17,20,0.08); }
+</style>
+</head>
+
+<body class="paper-bg">
+
+<!-- ============ TOP NAV BAND ============ -->
+<header class="bg-band border-b border-rule">
+  <div class="max-w-[1180px] mx-auto px-6 lg:px-10 h-[72px] flex items-center gap-8">
+    <a href="#" class="font-display italic font-bold text-[20px] tracking-tightest text-ink ix shrink-0">
+      My Communications Journey
+    </a>
+    <nav class="hidden md:flex items-center gap-7 ml-4 text-[13.5px] text-inksoft">
+      <a href="#" class="ix hover:text-ink">About</a>
+      <a href="#" class="ix hover:text-ink">Field Stories</a>
+      <a href="#" class="ix hover:text-ink">Playbook 101</a>
+    </nav>
+    <div class="ml-auto relative">
+      <input
+        type="search"
+        placeholder="Search…"
+        aria-label="Search"
+        class="search bg-white border border-rule rounded-full w-[220px] md:w-[260px] h-[34px] pl-4 pr-9 text-[13px] text-ink placeholder:text-inksoft/50"
+      />
+      <svg class="absolute right-3 top-1/2 -translate-y-1/2 text-inksoft/60" width="14" height="14" viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M20 20l-3.2-3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MAIN GRID ============ -->
+<main class="max-w-[1180px] mx-auto px-6 lg:px-10 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-x-14 gap-y-16">
+
+  <!-- ====== LEFT COLUMN ====== -->
+  <article class="min-w-0">
+    <h1 class="font-display italic font-bold text-[44px] md:text-[52px] tracking-tightest text-ink leading-[1.05] mb-10">
+      About Me
+    </h1>
+
+    <div class="space-y-6 text-[15.5px] text-ink leading-[1.85] max-w-[64ch]">
+      <p>
+        Hello there. Since 2018, I've been writing about the craft of public relations
+        on a small personal channel — first as scattered notes, then as a place to
+        process the strange, specific, often quiet work of corporate storytelling.
+        This website collects those notes in one place.
+      </p>
+      <p>
+        After finishing my master's in communications in early 2018, I worked in
+        New York, then Boston, then Seattle, across technology, finance, and
+        pharmaceutical sectors. I've spent time on both sides of the agency line —
+        as the outside counsel and as the in-house lead — focusing on media
+        relations, corporate communications, and social strategy.
+      </p>
+      <p class="font-display italic text-inksoft">
+        Want to read more? Follow along through the channels in the sidebar,
+        or write directly. Looking forward to being in touch.
+      </p>
+    </div>
+  </article>
+
+  <!-- ====== RIGHT SIDEBAR ====== -->
+  <aside class="space-y-12 lg:pt-2">
+
+    <!-- I'm Di -->
+    <section>
+      <div class="flex items-start justify-between gap-4 mb-3">
+        <div>
+          <p class="text-[12px] uppercase tracking-[0.18em] text-inksoft mb-1">Hello,</p>
+          <h2 class="font-display italic font-bold text-[26px] text-ink leading-tight tracking-tightest">
+            I'm the Author
+          </h2>
+        </div>
+        <img
+          src="https://placehold.co/96x96/d8dde1/d8dde1.png"
+          alt="Author portrait placeholder"
+          width="64" height="64"
+          class="w-16 h-16 rounded-full object-cover shrink-0 shadow-subtle"
+        />
+      </div>
+      <p class="text-[14px] text-inksoft leading-[1.75]">
+        After six-plus years of working in communications across the United States,
+        I started writing down the lessons, the missteps, and the moments that
+        actually shaped how I work.
+      </p>
+      <p class="text-[14px] text-inksoft leading-[1.75] mt-3">
+        Come along for the ride.
+      </p>
+    </section>
+
+    <!-- Get in touch -->
+    <section>
+      <h2 class="font-display italic font-bold text-[26px] text-ink leading-tight tracking-tightest mb-4">
+        Get in Touch
+      </h2>
+      <div class="border-t border-rule pt-4">
+        <a href="mailto:hello@example.com" class="ix inline-flex items-center gap-2.5 text-[14.5px] text-ink">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M3.5 6l8.5 7 8.5-7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          Mail
+        </a>
+      </div>
+    </section>
+
+    <!-- Subscribe card (black) -->
+    <section class="grain relative bg-subblack rounded-[2px] p-6 shadow-card overflow-hidden">
+      <h2 class="font-display italic font-bold text-[28px] text-white leading-tight tracking-tightest">
+        Subscribe
+      </h2>
+      <p class="text-[13px] text-white/60 mt-1.5 mb-5 leading-snug">
+        Get new pieces in your inbox.
+      </p>
+      <form class="relative" onsubmit="event.preventDefault();">
+        <label class="sr-only" for="subemail">Email</label>
+        <input
+          id="subemail"
+          type="email"
+          required
+          placeholder="Type your email…"
+          class="w-full bg-white text-ink placeholder:text-inksoft/50 text-[13.5px] rounded-[2px] h-[40px] pl-3.5 pr-12 border border-white/0 focus:outline-none focus:ring-2 focus:ring-white/40"
+        />
+        <button
+          type="submit"
+          aria-label="Subscribe"
+          class="ix absolute right-1 top-1 bottom-1 w-[40px] flex items-center justify-center text-ink"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Recent posts -->
+    <section>
+      <h2 class="font-display italic font-bold text-[26px] text-ink leading-tight tracking-tightest mb-5">
+        Recent Posts
+      </h2>
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-7">
+        <!-- 1 -->
+        <li>
+          <a href="#" class="ix block">
+            <div class="thumb-wrap relative overflow-hidden rounded-[2px] aspect-square mb-3 shadow-subtle">
+              <img
+                src="https://placehold.co/300x300/cdd6dd/cdd6dd.png"
+                alt="Post 1 thumbnail"
+                class="thumb w-full h-full object-cover"
+                loading="lazy"
+              />
+              <span class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.18) 100%); mix-blend-mode: multiply;"></span>
+            </div>
+            <p class="text-[13px] leading-[1.55] text-ink">
+              The Year I Felt Most at Home in This Work — Field Notes, Year Five
+            </p>
+          </a>
+        </li>
+        <!-- 2 -->
+        <li>
+          <a href="#" class="ix block">
+            <div class="thumb-wrap relative overflow-hidden rounded-[2px] aspect-square mb-3 shadow-subtle">
+              <img
+                src="https://placehold.co/300x300/d9d2c8/d9d2c8.png"
+                alt="Post 2 thumbnail"
+                class="thumb w-full h-full object-cover"
+                loading="lazy"
+              />
+              <span class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.18) 100%); mix-blend-mode: multiply;"></span>
+            </div>
+            <p class="text-[13px] leading-[1.55] text-ink">
+              One Year on the Client Side — What I Wish I Had Learned Sooner
+            </p>
+          </a>
+        </li>
+        <!-- 3 -->
+        <li>
+          <a href="#" class="ix block">
+            <div class="thumb-wrap relative overflow-hidden rounded-[2px] aspect-square mb-3 shadow-subtle">
+              <img
+                src="https://placehold.co/300x300/d4c4c0/d4c4c0.png"
+                alt="Post 3 thumbnail"
+                class="thumb w-full h-full object-cover"
+                loading="lazy"
+              />
+              <span class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.18) 100%); mix-blend-mode: multiply;"></span>
+            </div>
+            <p class="text-[13px] leading-[1.55] text-ink">
+              Why I Left the Agency Side After Two and a Half Years
+            </p>
+          </a>
+        </li>
+        <!-- 4 -->
+        <li>
+          <a href="#" class="ix block">
+            <div class="thumb-wrap relative overflow-hidden rounded-[2px] aspect-square mb-3 shadow-subtle">
+              <img
+                src="https://placehold.co/300x300/c8cfd5/c8cfd5.png"
+                alt="Post 4 thumbnail"
+                class="thumb w-full h-full object-cover"
+                loading="lazy"
+              />
+              <span class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.18) 100%); mix-blend-mode: multiply;"></span>
+            </div>
+            <p class="text-[13px] leading-[1.55] text-ink">
+              Helping a Company Go Global — Lessons from the Outbound Beat
+            </p>
+          </a>
+        </li>
+        <!-- 5 -->
+        <li>
+          <a href="#" class="ix block">
+            <div class="thumb-wrap relative overflow-hidden rounded-[2px] aspect-square mb-3 shadow-subtle">
+              <img
+                src="https://placehold.co/300x300/d2cdbe/d2cdbe.png"
+                alt="Post 5 thumbnail"
+                class="thumb w-full h-full object-cover"
+                loading="lazy"
+              />
+              <span class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.18) 100%); mix-blend-mode: multiply;"></span>
+            </div>
+            <p class="text-[13px] leading-[1.55] text-ink">
+              Marketing, PR, and Advertising — Drawing the Actual Lines
+            </p>
+          </a>
+        </li>
+        <!-- 6 -->
+        <li>
+          <a href="#" class="ix block">
+            <div class="thumb-wrap relative overflow-hidden rounded-[2px] aspect-square mb-3 shadow-subtle">
+              <img
+                src="https://placehold.co/300x300/c4cbd1/c4cbd1.png"
+                alt="Post 6 thumbnail"
+                class="thumb w-full h-full object-cover"
+                loading="lazy"
+              />
+              <span class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.18) 100%); mix-blend-mode: multiply;"></span>
+            </div>
+            <p class="text-[13px] leading-[1.55] text-ink">
+              The Long Arc of Press Relationships — Two Years In
+            </p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+  </aside>
+</main>
+
+<!-- Privacy strip -->
+<div class="max-w-[1180px] mx-auto px-6 lg:px-10 pb-10">
+  <p class="text-[11.5px] text-inksoft/80 leading-relaxed border-t border-rule pt-4 max-w-[60ch]">
+    <strong class="font-medium text-inksoft">Privacy &amp; Cookies:</strong>
+    This site uses cookies. By continuing to use this website, you agree to their use.
+    To find out more, including how to control cookies, see here:
+    <a href="#" class="ix underline underline-offset-2 hover:text-ink">Cookie Policy</a>
+  </p>
+</div>
+
+<!-- ============ FOOTER BAND ============ -->
+<footer class="bg-band border-t border-rule mt-4">
+  <div class="max-w-[1180px] mx-auto px-6 lg:px-10 h-[80px] flex items-center justify-between gap-6">
+    <a href="#" class="font-display italic font-bold text-[20px] tracking-tightest text-ink ix">
+      My Communications Journey
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-[13.5px] text-inksoft">
+      <a href="#" class="ix hover:text-ink">About</a>
+      <a href="#" class="ix hover:text-ink">Field Stories</a>
+      <a href="#" class="ix hover:text-ink">Playbook 101</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
